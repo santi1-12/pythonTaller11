@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="mb-4">Hola, {{ request.user.username }} 👋</h2>
+            <p class="text-muted">Bienvenido a tu panel de gestión de tareas y categorías.</p>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <a href="{% url 'lista_tareas' %}" class="btn btn-lg btn-primary w-100">📌 Gestionar Tareas</a>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <a href="{% url 'lista_categorias' %}" class="btn btn-lg btn-success w-100">📂 Gestionar Categorías</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

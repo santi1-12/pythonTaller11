@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Nueva Tarea{% endblock %}
+{% block content %}
+<div class="card p-4 col-md-8 mx-auto">
+    <h3 class="mb-4">📝 Crear Tarea</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="titulo" class="form-label">Título</label>
+            <input type="text" id="titulo" name="titulo" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="descripcion" class="form-label">Descripción</label>
+            <textarea id="descripcion" name="descripcion" class="form-control"></textarea>
+        </div>
+        <div class="mb-3">
+            <label for="fecha_vencimiento" class="form-label">Fecha de Vencimiento</label>
+            <input type="date" id="fecha_vencimiento" name="fecha_vencimiento" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="estado" class="form-label">Estado</label>
+            <select id="estado" name="estado" class="form-select">
+                <option value="pendiente">Pendiente</option>
+                <option value="progreso">En progreso</option>
+                <option value="completada">Completada</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="categoria" class="form-label">Categoría</label>
+            <select id="categoria" name="categoria" class="form-select" required>
+                {% for c in categorias %}
+                <option value="{{ c.id }}">{{ c.nombre }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Guardar</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Mis Tareas{% endblock %}
+{% block content %}
+<div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="mb-0">📌 Mis Tareas</h2>
+        <a href="{% url 'crear_tarea' %}" class="btn btn-primary">+ Nueva Tarea</a>
+    </div>
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Título</th>
+                <th>Estado</th>
+                <th>Categoría</th>
+                <th>Fecha Vencimiento</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tareas %}
+            <tr>
+                <td>{{ t.titulo }}</td>
+                <td>
+                    {% if t.estado == 'pendiente' %}
+                        <span class="badge bg-warning text-dark">{{ t.estado }}</span>
+                    {% elif t.estado == 'progreso' %}
+                        <span class="badge bg-info text-dark">{{ t.estado }}</span>
+                    {% else %}
+                        <span class="badge bg-success">{{ t.estado }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ t.categoria.nombre }}</td>
+                <td>{{ t.fecha_vencimiento }}</td>
+                <td>
+                    <a href="{% url 'editar_tarea' t.id %}" class="btn btn-sm btn-outline-warning">Editar</a>
+                    <a href="{% url 'eliminar_tarea' t.id %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" class="text-center text-muted">No tienes tareas</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

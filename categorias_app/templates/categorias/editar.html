@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Editar Categoría{% endblock %}
+{% block content %}
+<div class="card p-4 col-md-6 mx-auto">
+    <h3 class="mb-4">✏️ Editar Categoría</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input type="text" id="nombre" name="nombre" class="form-control" value="{{ categoria.nombre }}" required>
+        </div>
+        <button type="submit" class="btn btn-warning w-100">Guardar cambios</button>
+    </form>
+</div>
+{% endblock %}
